@@ -1,11 +1,3 @@
-class Url:
-    MAIN_URL = 'https://qa-scooter.praktikum-services.ru'
-    CREATE_COURIER = '/api/v1/courier'
-    DELETE_COURIER = '/api/v1/courier/:id'
-    LOGIN_COURIER = '/api/v1/courier/login'
-    CREATE_ORDER = '/api/v1/orders'
-    GET_LIST_ORDER = '/api/v1/orders'
-
 class ResponseMessage:
     COURIER_CREATED_SUCCESS = {"ok": True}
     COURIER_CREATE_ERROR_SAME_DATA = 'Этот логин уже используется'

@@ -2,15 +2,17 @@ import pytest
 import requests
 import generators
 import allure
-from data import Url
+from urls import Urls
 from data import Flags
 from data import ResponseMessage
 
 class TestLoginCourier:
     @allure.title("Проверка успешной авторизации курьера с валидными данными и наличие в ответе id. Ручка: /api/v1/courier/login")
-    @allure.description("Отправляем запрос на авторизацию с валилными данными, затем проверяем код ответа и наличие id в ответе")
+    @allure.description("Отправляем запрос на авторизацию с валидными данными, затем проверяем код ответа и наличие id в ответе")
     def test_login_courier_with_valid_value(self, create_courier):
-        login_courier_response = requests.post(f'{Url.MAIN_URL}{Url.LOGIN_COURIER}', json=create_courier['payload'])
+        
+        with allure.step('Авторизация курьера'):
+            login_courier_response = requests.post(Urls.LOGIN_COURIER, json=create_courier['payload'])
 
         assert login_courier_response.status_code == 200
         assert Flags.COURIER_ID in login_courier_response.json()
@@ -22,7 +24,9 @@ class TestLoginCourier:
             "login": 'Ekaterina',
             "password": '64972168',
             }
-        login_courier_response = requests.post(f'{Url.MAIN_URL}{Url.LOGIN_COURIER}', json=payload)
+        
+        with allure.step('Авторизация курьера'):
+            login_courier_response = requests.post(Urls.LOGIN_COURIER, json=payload)
 
         assert login_courier_response.status_code == 404
         assert login_courier_response.json()['message'] == ResponseMessage.LOGIN_COURIER_ERROR_INVALID_DATA
@@ -34,7 +38,9 @@ class TestLoginCourier:
         payload = create_courier['payload']
         del payload['firstName']
         del payload[field]
-        login_courier_response = requests.post(f'{Url.MAIN_URL}{Url.LOGIN_COURIER}', json=payload)
+
+        with allure.step('Авторизация курьера'):
+            login_courier_response = requests.post(Urls.LOGIN_COURIER, json=payload)
 
         assert login_courier_response.status_code == 400
         assert login_courier_response.json()['message'] == ResponseMessage.LOGIN_COURIER_ERROR_NO_REQUIRED_FIELDS
@@ -46,7 +52,9 @@ class TestLoginCourier:
         payload = create_courier['payload']
         del payload['firstName']
         payload[field] = 'logpass'
-        login_courier_response = requests.post(f'{Url.MAIN_URL}{Url.LOGIN_COURIER}', json=payload)
+
+        with allure.step('Авторизация курьера'):
+            login_courier_response = requests.post(Urls.LOGIN_COURIER, json=payload)
 
         assert login_courier_response.status_code == 404
         assert login_courier_response.json()['message'] == ResponseMessage.LOGIN_COURIER_ERROR_INVALID_DATA

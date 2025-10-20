@@ -2,7 +2,7 @@ import pytest
 import requests
 import allure
 from data import OrderData
-from data import Url
+from urls import Urls
 from data import Flags
 
 class TestCreateOrder:
@@ -13,7 +13,9 @@ class TestCreateOrder:
     @allure.title("Проверка создания заказа с различными значениями поля цвет. Ручка: /api/v1/orders")
     @allure.description("Отправляем запрос на создание заказа с различным значением поля цвет, затем проверяем код ответа и содержание в теле ответа track")
     def test_create_order_field_color(self, order_data):
-        order_create_response = requests.post(f'{Url.MAIN_URL}{Url.CREATE_ORDER}', json=order_data)
+        
+        with allure.step('Создание заказа'):
+            order_create_response = requests.post(Urls.CREATE_ORDER, json=order_data)
 
         assert order_create_response.status_code == 201
         assert Flags.ORDER_TRACK in order_create_response.json()
